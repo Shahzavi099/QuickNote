@@ -13,6 +13,8 @@ class NoteController extends Controller
      */
     public function index()
     {
+        // existing index method unchanged
+
         $notes = Note::latest('updated_at');
         if (request('search')){
             $notes
@@ -20,6 +22,15 @@ class NoteController extends Controller
             ->orWhere('content','like','%'.request('search').'%');
         }
         return response()->json($notes->get());
+    }
+
+    /**
+     * Get notes filtered by creation date (YYYY-MM-DD).
+     */
+    public function byDate(string $date)
+    {
+        $notes = Note::whereDate('created_at', $date)->orderBy('created_at')->get();
+        return response()->json($notes);
     }
 
     /**

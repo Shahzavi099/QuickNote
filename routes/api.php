@@ -9,6 +9,7 @@ use App\Models\Note;
     return $request->user();
 })->middleware('auth:sanctum');*/
 Route::get('/notes',[NoteController::class,'index']);
+Route::get('/notes/date/{date}', [NoteController::class,'byDate']);
 Route::get('/notes/{id}', [NoteController::class,'show']);
 Route::delete('/notes/{id}',[NoteController::class,'destroy']);
 Route::post('/notes', [NoteController::class, 'store']);
