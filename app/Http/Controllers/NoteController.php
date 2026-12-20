@@ -5,20 +5,41 @@ namespace App\Http\Controllers;
 use App\Models\Note;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class NoteController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $notes = Note::latest('updated_at');
-        if (request('search')){
-            $notes
-            ->where('title','like','%'.request('search').'%')
-            ->orWhere('content','like','%'.request('search').'%');
+        if ($request->has('search')){
+            $notes->where(function($q) use ($request) {
+                $q->where('title','like','%'.$request->search.'%')
+                  ->orWhere('content','like','%'.$request->search.'%');
+            });
         }
+        if ($request->has('date')) {
+            $this->applyDateFilter($notes, $request->date);
+        }
+        if ($request->has('created_at')) {
+            $this->applyDateFilter($notes, $request->created_at);
+        }
+        if ($request->has('timestamp')) {
+            $this->applyDateFilter($notes, $request->timestamp);
+        }
+        return response()->json($notes->get());
+    }
+
+    /**
+     * Display notes by date/timestamp.
+     */
+    public function getByDate(Request $request, string $date)
+    {
+        $notes = Note::latest('updated_at');
+        $this->applyDateFilter($notes, $date);
         return response()->json($notes->get());
     }
 
@@ -46,8 +67,49 @@ class NoteController extends Controller
      */
     public function show(string $id)
     {
+        if (is_numeric($id)) {
+            $note = Note::find($id);
+            if ($note) {
+                return response()->json($note);
+            }
+        }
+
+        $notes = Note::latest('updated_at');
+        $this->applyDateFilter($notes, $id);
+        $results = $notes->get();
+
+        if ($results->isNotEmpty() || in_array($id, ['today', 'yesterday']) || strtotime($id) !== false) {
+            return response()->json($results);
+        }
+
         $note = Note::findOrFail($id);
         return response()->json($note);
+    }
+
+    /**
+     * Apply date/timestamp filter to query.
+     */
+    protected function applyDateFilter($query, $date)
+    {
+        if ($date === 'today') {
+            $query->whereDate('created_at', Carbon::today());
+        } elseif ($date === 'yesterday') {
+            $query->whereDate('created_at', Carbon::yesterday());
+        } elseif (is_numeric($date)) {
+            try {
+                $carbon = Carbon::createFromTimestamp($date);
+                $query->whereDate('created_at', $carbon->toDateString());
+            } catch (\Exception $e) {
+                $query->whereDate('created_at', $date);
+            }
+        } else {
+            try {
+                $carbon = Carbon::parse($date);
+                $query->whereDate('created_at', $carbon->toDateString());
+            } catch (\Exception $e) {
+                $query->whereDate('created_at', $date);
+            }
+        }
     }
 
     /**
