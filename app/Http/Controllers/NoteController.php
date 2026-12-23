@@ -19,7 +19,17 @@ class NoteController extends Controller
             ->where('title','like','%'.request('search').'%')
             ->orWhere('content','like','%'.request('search').'%');
         }
+
         return response()->json($notes->get());
+    }
+
+    /**
+     * Return statistics about notes.
+     */
+    public function stats()
+    {
+        $total = Note::count();
+        return response()->json(['total' => $total]);
     }
 
     /**
