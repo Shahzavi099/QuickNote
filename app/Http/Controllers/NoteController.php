@@ -23,6 +23,24 @@ class NoteController extends Controller
     }
 
     /**
+     * Return total count of notes.
+     */
+    public function count()
+    {
+        $total = Note::count();
+        return response()->json(['total' => $total]);
+    }
+    {
+        $notes = Note::latest('updated_at');
+        if (request('search')){
+            $notes
+            ->where('title','like','%'.request('search').'%')
+            ->orWhere('content','like','%'.request('search').'%');
+        }
+        return response()->json($notes->get());
+    }
+
+    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
