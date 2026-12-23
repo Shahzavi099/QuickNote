@@ -9,6 +9,14 @@ use Illuminate\Http\Request;
 class NoteController extends Controller
 {
     /**
+     * Return total count of notes.
+     */
+    public function count()
+    {
+        $total = Note::count();
+        return response()->json(['total' => $total]);
+    }
+    /**
      * Display a listing of the resource.
      */
     public function index()

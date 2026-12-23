@@ -13,3 +13,4 @@ Route::get('/notes/{id}', [NoteController::class,'show']);
 Route::delete('/notes/{id}',[NoteController::class,'destroy']);
 Route::post('/notes', [NoteController::class, 'store']);
 Route::patch('/notes/{id}',[NoteController::class,'update']);
+Route::get('/notes/count',[NoteController::class,'count']);
