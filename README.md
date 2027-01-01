@@ -7,6 +7,16 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## About
+
+This project is a small notes REST API built with [Laravel](https://laravel.com) 12. A note has a required `title` and an optional `content`, and is managed through JSON endpoints prefixed with `/api`:
+
+- `GET /api/notes` — list all notes, optionally filtered with `?search=` (matches title or content).
+- `POST /api/notes` — create a note.
+- `GET /api/notes/{id}` — retrieve a single note.
+- `PATCH /api/notes/{id}` — update a note.
+- `DELETE /api/notes/{id}` — delete a note.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
