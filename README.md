@@ -21,6 +21,13 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Requirements
+
+- [PHP](https://www.php.net/) >= 8.2, with the following extensions: `ctype`, `filter`, `hash`, `mbstring`, `openssl`, `session`, `tokenizer`.
+- [Composer](https://getcomposer.org/) to install PHP dependencies.
+- [Node.js](https://nodejs.org/) and npm to compile frontend assets with [Vite](https://vitejs.dev/).
+- A supported database, such as SQLite, MySQL, or PostgreSQL.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
