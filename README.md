@@ -44,9 +44,66 @@ We would like to extend our thanks to the following sponsors for funding Laravel
 - **[Redberry](https://redberry.international/laravel-development)**
 - **[Active Logic](https://activelogic.com)**
 
-## Contributing
+## How to contribute
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Thank you for considering contributing to this project!
+
+### Setup
+
+1. Fork the repository and clone your fork.
+2. Install the PHP and frontend dependencies:
+
+```bash
+composer install
+npm install
+```
+
+3. Copy the environment file and generate an application key:
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+4. The project uses SQLite by default, so create the database file and run the migrations:
+
+```bash
+touch database/database.sqlite
+php artisan migrate
+```
+
+5. Start the development environment (web server, queue worker, and Vite) with:
+
+```bash
+composer run dev
+```
+
+If you prefer Docker, you can use [Laravel Sail](https://laravel.com/docs/sail) instead of a local PHP installation.
+
+### Making changes
+
+- Keep changes small and focused, and describe what changed and why.
+- Follow the existing code style. You can format PHP automatically with [Laravel Pint](https://laravel.com/docs/pint):
+
+```bash
+vendor/bin/pint
+```
+
+- Add or update tests for your change. Tests live in the `tests/Unit` and `tests/Feature` directories.
+
+### Running the tests
+
+Run the full test suite with:
+
+```bash
+composer test
+```
+
+### Submitting a pull request
+
+1. Push your changes to a branch on your fork.
+2. Open a pull request against the `main` branch and describe what changed and why.
+3. Make sure the test suite passes before you request a review.
 
 ## Code of Conduct
 
@@ -59,5 +116,3 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
-hghdfhjfdhfkjdhfkj\\\\
