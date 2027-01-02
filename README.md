@@ -46,7 +46,46 @@ We would like to extend our thanks to the following sponsors for funding Laravel
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Thank you for considering contributing to this project! Here is how to get started.
+
+### Local setup
+
+Prerequisites: PHP 8.2+, Composer, Node.js and npm.
+
+```bash
+# Install dependencies
+composer install
+npm install
+
+# Prepare the environment file and application key
+cp .env.example .env
+php artisan key:generate
+
+# Create the SQLite database and run the migrations
+touch database/database.sqlite
+php artisan migrate
+
+# Start the development servers (web, queue and Vite)
+composer dev
+```
+
+### How to contribute
+
+1. Fork the repository and create a new branch for your change.
+2. Keep your pull request focused on a single change with a clear description.
+3. Follow the existing coding style and run [Laravel Pint](https://laravel.com/docs/pint) before committing:
+
+    ```bash
+    vendor/bin/pint
+    ```
+
+4. Add or update tests for the behavior you change and make sure the test suite passes:
+
+    ```bash
+    composer test
+    ```
+
+5. Open a pull request describing what changed and why.
 
 ## Code of Conduct
 
@@ -60,4 +99,3 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
-hghdfhjfdhfkjdhfkj\\\\
